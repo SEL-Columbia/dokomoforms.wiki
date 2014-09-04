@@ -10,29 +10,25 @@ It is the responsibility of logic layers that write to or read from this schema 
 
 - [x] Review [ODK supported Questions and Types](http://xlsform.org/#question%20types) to make sure we have covered all the types, cases, and metadata
 
--- ODK has some geolocation types... otherwise looks fine.
+<blockquote> ODK has some geolocation types... otherwise looks fine. </blockquote>
 
 - [x] Collapse the <tt>answer_checkbox</tt> and <tt>answer_pick_choice</tt> tables into a single table, while preserving the same constraints
 
--- Done.
-
 - [ ] Consider removing the <tt>answer.question_type_name</tt> column, since it appears to be a redundant constraint
 
--- Abdi and I can't figure out how to maintain the constraints without making the primary key span multiple columns. You can't query another table in a SQL table constraint.
+<blockquote> Abdi and I can't figure out how to maintain the constraints without making the primary key span multiple columns. You can't query another table in a SQL table constraint.</blockquote>
 
 - [x] Add a ~~<tt>field_types</tt>~~<tt>question_variety</tt> table to log the visual representation of a question in the UI/form editor, as well as other metadata
 
--- Done (note the name change).
+<blockquote> Done (note the name change). </blockquote>
 
 - [x] Allow multiple choice questions to be answered with values that are not pre-defined in a finite set of possible answers
-
--- Done.
 
 - [ ] Add datetime columns to each table: a default <tt>created</tt> field, with an optional <tt>updated</tt> field
 
 - [ ] Since submissions can occur at two different times (*i.e.*, in the field with no internet connectivity, and to the database server, later), the <tt>submission</tt> table shall have an additional column capturing the <tt>field_submission_time</tt>, captured by the client regardless of internet connectivity
 
--- Some sort of auto-updating time column seems to be a bad idea in PostgreSQL (http://stackoverflow.com/a/12755522). We can add a column that defaults to `NOW()` if we want, but that will only work for inserts, not updates.
+<blockquote> Some sort of auto-updating time column seems to be a bad idea in PostgreSQL (http://stackoverflow.com/a/12755522). We can add a column that defaults to `NOW()` if we want, but that will only work for inserts, not updates. </blockquote>
 
 ## Open Questions
 
