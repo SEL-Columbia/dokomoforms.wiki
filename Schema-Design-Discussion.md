@@ -32,6 +32,8 @@ It is the responsibility of logic layers that write to or read from this schema 
 
 - [ ] Since submissions can occur at two different times (*i.e.*, in the field with no internet connectivity, and to the database server, later), the <tt>submission</tt> table shall have an additional column capturing the <tt>field_submission_time</tt>, captured by the client regardless of internet connectivity
 
+-- Some sort of auto-updating time column seems to be a bad idea in PostgreSQL (http://stackoverflow.com/a/12755522). We can add a column that defaults to `NOW()` if we want, but that will only work for inserts, not updates.
+
 ## Open Questions
 
 * We are assuming that gps capture happens when an entire survey is submitted, even though individual questions may have been answered in different locations. Is this the correct/canonical/expected behavior?
