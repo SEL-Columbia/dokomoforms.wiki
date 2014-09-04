@@ -16,13 +16,15 @@ It is the responsibility of logic layers that write to or read from this schema 
 
 - [ ] Consider removing the <tt>answer.question_type_name</tt> column, since it appears to be a redundant constraint
 
-<blockquote> Abdi and I can't figure out how to maintain the constraints without making the primary key span multiple columns. You can't query another table in a SQL table constraint.</blockquote>
+<blockquote> This is a way to make many of the constraints work, since you can't query another table in a SQL table constraint. An alternative is to write a bunch of functions and call them in the constraints. We just need to decide whether it's better to avoid using functions.</blockquote>
 
 - [x] Add a ~~<tt>field_types</tt>~~<tt>question_variety</tt> table to log the visual representation of a question in the UI/form editor, as well as other metadata
 
 <blockquote> Done (note the name change). </blockquote>
 
 - [x] Allow multiple choice questions to be answered with values that are not pre-defined in a finite set of possible answers
+
+<blockquote>Note the `allow_multiple` field in the `question` table.</blockquote>
 
 - [ ] Add datetime columns to each table: a default <tt>created</tt> field, with an optional <tt>updated</tt> field
 
