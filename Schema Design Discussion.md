@@ -24,7 +24,7 @@ It is the responsibility of logic layers that write to or read from this schema 
 
 - [x] Allow multiple choice questions to be answered with values that are not pre-defined in a finite set of possible answers
 
-<blockquote>Note the `allow_multiple` field in the `question` table.</blockquote>
+<blockquote>Note the <code>allow_multiple</code> field in the <code>question</code> table.</blockquote>
 
 - [ ] Add datetime columns to each table: a default <tt>created</tt> field, with an optional <tt>updated</tt> field
 
