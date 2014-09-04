@@ -16,7 +16,7 @@ It is the responsibility of logic layers that write to or read from this schema 
 
 -- Done.
 
-- [x] Consider removing the <tt>answer.question_type_name</tt> column, since it appears to be a redundant constraint
+- [ ] Consider removing the <tt>answer.question_type_name</tt> column, since it appears to be a redundant constraint
 
 -- Abdi and I can't figure out how to maintain the constraints without making the primary key span multiple columns. You can't query another table in a SQL table constraint.
 
