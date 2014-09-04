@@ -20,7 +20,9 @@ It is the responsibility of logic layers that write to or read from this schema 
 
 -- Abdi and I can't figure out how to maintain the constraints without making the primary key span multiple columns. You can't query another table in a SQL table constraint.
 
-- [ ] Add a <tt>field_types</tt> table to log the visual representation of a question in the UI/form editor, as well as other metadata
+- [x] Add a ~~<tt>field_types</tt>~~<tt>question_variety</tt> table to log the visual representation of a question in the UI/form editor, as well as other metadata
+
+-- Done (note the name change).
 
 - [x] Allow multiple choice questions to be answered with values that are not pre-defined in a finite set of possible answers
 
