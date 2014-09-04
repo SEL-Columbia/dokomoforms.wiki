@@ -8,15 +8,23 @@ It is the responsibility of logic layers that write to or read from this schema 
 
 ## Follow-up Actions
 
-- [ ] Review [ODK supported Questions and Types](http://xlsform.org/#question%20types) to make sure we have covered all the types, cases, and metadata
+- [x] Review [ODK supported Questions and Types](http://xlsform.org/#question%20types) to make sure we have covered all the types, cases, and metadata
 
-- [ ] Collapse the <tt>answer_checkbox</tt> and <tt>answer_pick_choice</tt> tables into a single table, while preserving the same constraints
+-- ODK has some geolocation types... otherwise looks fine.
 
-- [ ] Consider removing the <tt>answer.question_type_name</tt> column, since it appears to be a redundant constraint
+- [x] Collapse the <tt>answer_checkbox</tt> and <tt>answer_pick_choice</tt> tables into a single table, while preserving the same constraints
+
+-- Done.
+
+- [x] Consider removing the <tt>answer.question_type_name</tt> column, since it appears to be a redundant constraint
+
+-- Abdi and I can't figure out a 
 
 - [ ] Add a <tt>field_types</tt> table to log the visual representation of a question in the UI/form editor, as well as other metadata
 
-- [ ] Allow multiple choice questions to be answered with values that are not pre-defined in a finite set of possible answers
+- [x] Allow multiple choice questions to be answered with values that are not pre-defined in a finite set of possible answers
+
+-- Done.
 
 - [ ] Add datetime columns to each table: a default <tt>created</tt> field, with an optional <tt>updated</tt> field
 
