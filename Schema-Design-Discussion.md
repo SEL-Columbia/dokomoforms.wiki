@@ -28,9 +28,7 @@ It is the responsibility of logic layers that write to or read from this schema 
 
 - [x] Add datetime columns to each table: a default <tt>created</tt> field, with an optional <tt>updated</tt> field
 
-- [ ] Since submissions can occur at two different times (*i.e.*, in the field with no internet connectivity, and to the database server, later), the <tt>submission</tt> table shall have an additional column capturing the <tt>field_submission_time</tt>, captured by the client regardless of internet connectivity
-
-<blockquote> Some sort of auto-updating time column seems to be a bad idea in PostgreSQL (<a href="http://stackoverflow.com/a/12755522">http://stackoverflow.com/a/12755522</a>). We can add a column that defaults to `NOW()` if we want, but that will only work for inserts, not updates. </blockquote>
+- [x] Since submissions can occur at two different times (*i.e.*, in the field with no internet connectivity, and to the database server, later), the <tt>submission</tt> table shall have an additional column capturing the <tt>field_submission_time</tt>, captured by the client regardless of internet connectivity
 
 ## Open Questions
 
