@@ -26,7 +26,7 @@ It is the responsibility of logic layers that write to or read from this schema 
 
 <blockquote>Note the <tt>allow_multiple</tt> field in the <tt>question</tt> table.</blockquote>
 
-- [ ] Add datetime columns to each table: a default <tt>created</tt> field, with an optional <tt>updated</tt> field
+- [x] Add datetime columns to each table: a default <tt>created</tt> field, with an optional <tt>updated</tt> field
 
 - [ ] Since submissions can occur at two different times (*i.e.*, in the field with no internet connectivity, and to the database server, later), the <tt>submission</tt> table shall have an additional column capturing the <tt>field_submission_time</tt>, captured by the client regardless of internet connectivity
 
