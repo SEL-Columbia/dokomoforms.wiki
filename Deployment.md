@@ -15,7 +15,7 @@ Now you should have Capistrano available.
 You'll need to have access for the box to which you'll be deploying. Access is granted via SSH, so in order to deploy the application your public key needs to be added to the list of authorized keys for the deployment user.
 
 ## General Structure
-Capistrano stores deployment-related files in the `config` dir in the root of the project. It breaks up deployment definitions into a main task file, `deploy.rb`, and individual configuration files for each environment. In the repo in `config/deploy` you'll find an example environment file called `staging.rb.example` -- you can update the user, server, deploy_to, and branch settings to match your server configuration.
+Capistrano stores deployment-related files in the `config` dir in the root of the project. It breaks up deployment definitions into a main task file, `deploy.rb`, and individual configuration files for each environment. In the repo in `config/deploy` you'll find an example environment file called `staging.rb.example` -- you can update the `user`, `server`, `deploy_to`, and `branch` settings to match your server configuration.
 
 ## Usage
 You can run Capistrano tasks at the command line in the following format:
