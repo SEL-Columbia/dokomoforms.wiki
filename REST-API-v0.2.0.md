@@ -18,6 +18,6 @@ POST requests should include a valid JSON object as the body payload.
 
 On error, the server will respond with the corresponding HTTP response code, and the resulting JSON in the body will contain an `error` property with a message describing the error.
 
-### [Surveys](surveys.md)
-### [Submissions](submissions.md)
-### [Users](users.md)
+### [Surveys](REST-API-v0.2.0---Surveys)
+### [Submissions](REST-API-v0.2.0---Submissions)
+### [Nodes](REST-API-v0.2.0---Nodes)
