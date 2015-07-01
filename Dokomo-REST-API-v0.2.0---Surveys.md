@@ -49,7 +49,7 @@ Example Response:
     "draw": 12345,
     "offset": 10,
     "limit": 10,
-    "surveys": "surveys": [
+    "surveys": [
         {
             "id": "8d0d6d6e-6519-4793-8575-d7ababad7dcb",
             "deleted": false,
