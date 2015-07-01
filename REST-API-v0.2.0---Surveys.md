@@ -304,11 +304,11 @@ node objects containing existing node ids, or by passing full node definitions w
             "hint": {
                 "English": ""
             },
-            "allow_multiple": False,
-            "allow_other": False,
+            "allow_multiple": false,
+            "allow_other": false,
             "type_constraint": "time",
             "logic": {},
-            "deleted": False
+            "deleted": false
         }
     ]
 }
