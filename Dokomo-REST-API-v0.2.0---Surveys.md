@@ -10,15 +10,6 @@
 8. [Get Stats for a Single Survey](#survey-stats)
 9. [Get Submission Activity for All Surveys](#all-surveys-activity)
 10. [Get Submission Activity for a Single Survey](#single-survey-activity)
-11. [Question and Answer Objects](#question-types)
-	- [Text](#question-text)
-	- [Integer](#question-integer)
-	- [Decimal](#question-decimal)
-	- [Date](#question-date)
-	- [Time](#question-time)
-	- [Multiple Choice](#question-multiple-choice)
-	- [Location](#question-location)
-	- [Facility](#question-facility)
 
 
 
@@ -40,12 +31,11 @@ GET /api/v0/surveys
 
 *Note: All parameters are optional.*
 
-If there is an error, return an **error** property as a string.
+If there is an error, the response will contain a single `error` property containing the error message.
 
-Example Response:
+#### Example Response:
 ```json
 {
-    "error": "Some optional error message",
     "draw": 12345,
     "offset": 10,
     "limit": 10,
@@ -191,7 +181,7 @@ Example Response:
 }
 ```
 
-Within a `survey` object, each `node` represents a question. A `node` can have a `sub_surveys` property which contains survey branches stemming from the question `node`. Each `sub_survey` contains a `bucket` which defines the branching rules which determine when the `sub_survey` is presented while conducting a survey.
+Within a `survey` object, each `node` represents a question. A `node` can have an array of `sub_surveys`, in which each sub survey is a branch of survey nodes stemming from the question `node`. Each `sub_survey` contains an array of `buckets` which defines the branching rules which determine when the `sub_survey` is presented while conducting a survey.
 
 If a question's `type_constraint` is `multiple_choice` there will be a `choices` field:
 
@@ -219,41 +209,48 @@ If a question's `type_constraint` is `multiple_choice` there will be a `choices`
 ### <a name="single-survey"></a> Get a Single Survey
 
 ```
-GET /api/surveys/<Survey_UUID>
+GET /api/v0/surveys/<Survey_UUID>
 ```
 
-Example Response:
+#### Example Response:
 ```json
 {
-    "survey_id": "b0816b52-204f-41d4-aaf0-ac6ae2970923",
-    "survey_metadata": {
-        "location": {
-            "lon": 5.118915,
-            "lat": 7.353078
-        },
-        "author": "Abdizzle",
-        "organization": "SEL"
+    "id": "ff91cce7-3049-4935-adf2-aba64cf48efd",
+    "deleted": false,
+    "title": {
+        "English": "timestamp_survey"
     },
-    "questions": [
+    "default_language": "English",
+    "survey_type": "public",
+    "version": 1,
+    "creator_id": "b7becd02-1a3f-4c1d-a0e1-286ba121aef4",
+    "creator_name": "test_user",
+    "metadata": {},
+    "created_on": "2015-07-01T18:17:18.984452+00:00",
+    "last_update_time": "2015-07-01T18:17:18.984452+00:00",
+    "nodes": [
         {
-            "sequence_number": 1,
-            "type_constraint_name": "integer",
-            "question_title": "integer question",
-            "question_id": "8bea838c-9373-410a-8510-cfda70469115",
-            "hint": "",
-            "logic": {
-                "allow_other": false,
-                "allow_dont_know": true,
-                "required": false
+            "deleted": false,
+            "languages": [
+                "English"
+            ],
+            "title": {
+                "English": "timestamp_node"
+            },
+            "hint": {
+                "English": ""
             },
             "allow_multiple": false,
-            "question_to_sequence_number": 2
+            "allow_other": false,
+            "type_constraint": "timestamp",
+            "logic": {},
+            "last_update_time": "2015-07-01T18:17:18.984452+00:00",
+            "node_id": "8e6e6905-3d18-4230-87ce-435fd074d421",
+            "id": "2a356dfc-2a87-4abe-9633-e524e00b5c15",
+            "required": false,
+            "allow_dont_know": false
         }
-    ],
-    "survey_title": "test_title",
-    "survey_version": 0,
-    "created_on": "2015-04-23T20:39:40.419031+00:00",
-    "last_updated": "2015-04-23T20:39:40.419031+00:00"
+    ]
 }
 ```
 
@@ -264,118 +261,119 @@ Example Response:
 ### <a name="create-survey"></a> Create a New Survey
 
 ```
-POST /api/surveys
+POST /api/v0/surveys
 ```
 
-Example Request Body:
+When a survey is created via the API it is associated with the currently authenticated user.
+
+Surveys are logically separate from the nodes (i.e. questions) they contain. A survey can be created passing a list of
+node objects containing existing node ids, or by passing full node definitions which will be used to generate a new node in the process of creating the survey.
+
+#### Example Request Body, using existing nodes:
 ```json
 {
-    "survey_title": "Another Test Survey",
-    "email": "test_email",
-    "survey_metadata": {
-        "location": [
-            5.118915,
-            7.353078
-        ]
+    "title": {
+        "English": "Another Survey"
     },
-    "questions": [
+    "default_language": "English",
+    "survey_type": "public",
+    "metadata": {},
+    "nodes": [
         {
-            "type_constraint_name": "integer",
-            "question_title": "another integer question",
-            "question_to_sequence_number": 2,
-            "sequence_number": 1,
-            "logic": {
-                "required": false,
-                "allow_other": false,
-                "allow_dont_know": false
-            },
-            "allow_multiple": false,
-            "hint": "",
-            "choices": [],
-            "branches": []
+            "id": "2a356dfc-2a87-4abe-9633-e524e00b5c15"
         },
         {
-            "type_constraint_name": "note",
-            "question_title": "another note",
-            "question_to_sequence_number": -1,
-            "sequence_number": 2,
-            "logic": {
-                "required": false,
-                "allow_other": false,
-                "allow_dont_know": false
-            },
-            "allow_multiple": false,
-            "hint": "",
-            "choices": [],
-            "branches": []
+            "id": "b02a6dfc-2a87-4abe-9633-e524e00b5c14"
         }
     ]
 }
 ```
 
-If you try to add a survey with a title that already exists for that user, a number surrounded by parentheses will be appended to the title. 
-
-If a question's `type_constraint_name` is `multiple_choice`, the question's `choices` array should contain the possible answer values. E.g.:
-
+#### Example Request Body, using node definition:
+```json
+{
+    "title": {
+        "English": "Another Survey"
+    },
+    "default_language": "English",
+    "survey_type": "public",
+    "metadata": {},
+    "nodes": [
+        {
+            "title": {"English": "test_time_node"},
+            "hint": {
+                "English": ""
+            },
+            "allow_multiple": False,
+            "allow_other": False,
+            "type_constraint": "time",
+            "logic": {},
+            "deleted": False
+        }
+    ]
+}
 ```
-"choices": ["choice 0", "choice 1", "choice 2"]
-```
 
-If you are creating a multiple choice question with branching, the question's `branches` array should contain the branching information (everything is 0-indexed). E.g.:
-
-```
-"branches": [{
-	"choice_number": "0",
-	"to_question_number": "1"
-}]
-```
-
-If you want to make a question required, add `{"required": true}` in the `logic` field.
-
-Example Response:
+#### Example Response:
 ```
 {
-    "survey_id": "0b5da1ca-8181-4177-ad09-5773556a24d0",
-    "last_updated": "2015-04-30T14:05:59.863833+00:00",
-    "survey_title": "Another Test Survey",
-    "survey_metadata": {
-        "location": [
-            5.118915,
-            7.353078
-        ]
+    "id": "ff91cce7-3049-4935-adf2-aba64cf48efd",
+    "deleted": false,
+    "title": {
+        "English": "Another Survey"
     },
-    "created_on": "2015-04-30T14:05:59.863833+00:00",
-    "questions": [
+    "default_language": "English",
+    "survey_type": "public",
+    "version": 1,
+    "creator_id": "b7becd02-1a3f-4c1d-a0e1-286ba121aef4",
+    "creator_name": "test_user",
+    "metadata": {},
+    "created_on": "2015-07-01T18:17:18.984452+00:00",
+    "last_update_time": "2015-07-01T18:17:18.984452+00:00",
+    "nodes": [
         {
-            "question_title": "another integer question",
-            "logic": {
-                "allow_other": false,
-                "required": false,
-                "allow_dont_know": false
+            "deleted": false,
+            "languages": [
+                "English"
+            ],
+            "title": {
+                "English": "timestamp_node"
             },
-            "question_id": "795b02f7-95ef-47ed-97d0-315c6059de45",
-            "hint": "",
-            "type_constraint_name": "integer",
-            "sequence_number": 1,
-            "question_to_sequence_number": 2,
-            "allow_multiple": false
+            "hint": {
+                "English": ""
+            },
+            "allow_multiple": false,
+            "allow_other": false,
+            "type_constraint": "timestamp",
+            "logic": {},
+            "last_update_time": "2015-07-01T18:17:18.984452+00:00",
+            "node_id": "2a356dfc-2a87-4abe-9633-e524e00b5c15",
+            "id": "8e6e6905-3d18-4230-87ce-435fd074d421",
+            "required": false,
+            "allow_dont_know": false
         },
         {
-            "question_title": "another note",
-            "logic": {
-                "allow_other": false,
-                "required": false,
-                "allow_dont_know": false
+            "deleted": false,
+            "languages": [
+                "English"
+            ],
+            "title": {
+                "English": "timestamp_node"
             },
-            "question_id": "6c4c3fd0-6734-475e-a68b-40b8281f9a90",
-            "hint": "",
-            "type_constraint_name": "note",
-            "sequence_number": 2,
-            "question_to_sequence_number": -1,
-            "allow_multiple": false
+            "hint": {
+                "English": ""
+            },
+            "allow_multiple": false,
+            "allow_other": false,
+            "type_constraint": "timestamp",
+            "logic": {},
+            "last_update_time": "2015-07-01T18:17:18.984452+00:00",
+            "node_id": "b02a6dfc-2a87-4abe-9633-e524e00b5c14",
+            "id": "afd9dfc-2a87-4abe-9633-e524e00b5c15",
+            "required": false,
+            "allow_dont_know": false
         }
-    ],
-    "survey_version": 0
+    ]
 }
 ```
 
@@ -386,104 +384,91 @@ Example Response:
 **TODO:** Figure out exactly how updates to a survey should work internally.
 
 ```
-PUT /api/surveys/<Survey_UUID>
+PUT /api/v0/surveys/<Survey_UUID>
 ```
 
-OR
-
-```
-POST /api/surveys/<Survey_UUID> with parameter _method=PUT
-```
 
 Example Request Body:
 ```json
 {
-    "survey_id": "0b5da1ca-8181-4177-ad09-5773556a24d0",
-    "survey_title": "Another Test Survey",
-    "survey_metadata": {
-        "location": [
-            42.98374,
-            89.42452
-        ]
+    "id": "ff91cce7-3049-4935-adf2-aba64cf48efd",
+    "deleted": false,
+    "title": {
+        "English": "Another Survey"
     },
-    "questions": [
+    "default_language": "English",
+    "survey_type": "public",
+    "version": 1,
+    "creator_id": "b7becd02-1a3f-4c1d-a0e1-286ba121aef4",
+    "creator_name": "test_user",
+    "metadata": {},
+    "created_on": "2015-07-01T18:17:18.984452+00:00",
+    "last_update_time": "2015-07-01T18:17:18.984452+00:00",
+    "nodes": [
         {
-            "question_title": "another integer question",
-            "logic": {
-                "allow_other": false,
-                "required": false,
-                "allow_dont_know": false
+            "deleted": false,
+            "languages": [
+                "English"
+            ],
+            "title": {
+                "English": "timestamp_node"
             },
-            "question_id": "795b02f7-95ef-47ed-97d0-315c6059de45",
-            "hint": "",
-            "type_constraint_name": "integer",
-            "sequence_number": 1,
-            "question_to_sequence_number": 2,
-            "allow_multiple": false
-        },
-        {
-            "question_title": "another note",
-            "logic": {
-                "allow_other": false,
-                "required": false,
-                "allow_dont_know": false
+            "hint": {
+                "English": ""
             },
-            "question_id": "6c4c3fd0-6734-475e-a68b-40b8281f9a90",
-            "hint": "",
-            "type_constraint_name": "note",
-            "sequence_number": 2,
-            "question_to_sequence_number": -1,
-            "allow_multiple": false
+            "allow_multiple": false,
+            "allow_other": false,
+            "type_constraint": "timestamp",
+            "logic": {},
+            "last_update_time": "2015-07-01T18:17:18.984452+00:00",
+            "node_id": "2a356dfc-2a87-4abe-9633-e524e00b5c15",
+            "id": "8e6e6905-3d18-4230-87ce-435fd074d421",
+            "required": false,
+            "allow_dont_know": false
         }
-    ],
-    "survey_version": 0
+    ]
 }
 ```
 
-Example Response:
+#### Example Response:
 ```json
 {
-    "survey_id": "0b5da1ca-8181-4177-ad09-5773556a24d0",
-    "last_updated": "2015-04-30T14:05:59.863833+00:00",
-    "survey_title": "Another Test Survey",
-    "survey_metadata": {
-        "location": [
-            5.118915,
-            7.353078
-        ]
+    "id": "ff91cce7-3049-4935-adf2-aba64cf48efd",
+    "deleted": false,
+    "title": {
+        "English": "Another Survey"
     },
-    "created_on": "2015-04-30T14:05:59.863833+00:00",
-    "questions": [
+    "default_language": "English",
+    "survey_type": "public",
+    "version": 1,
+    "creator_id": "b7becd02-1a3f-4c1d-a0e1-286ba121aef4",
+    "creator_name": "test_user",
+    "metadata": {},
+    "created_on": "2015-07-01T18:17:18.984452+00:00",
+    "last_update_time": "2015-07-01T18:17:18.984452+00:00",
+    "nodes": [
         {
-            "question_title": "another integer question",
-            "logic": {
-                "allow_other": false,
-                "required": false,
-                "allow_dont_know": false
+            "deleted": false,
+            "languages": [
+                "English"
+            ],
+            "title": {
+                "English": "timestamp_node"
             },
-            "question_id": "795b02f7-95ef-47ed-97d0-315c6059de45",
-            "hint": "",
-            "type_constraint_name": "integer",
-            "sequence_number": 1,
-            "question_to_sequence_number": 2,
-            "allow_multiple": false
-        },
-        {
-            "question_title": "another note",
-            "logic": {
-                "allow_other": false,
-                "required": false,
-                "allow_dont_know": false
+            "hint": {
+                "English": ""
             },
-            "question_id": "6c4c3fd0-6734-475e-a68b-40b8281f9a90",
-            "hint": "",
-            "type_constraint_name": "note",
-            "sequence_number": 2,
-            "question_to_sequence_number": -1,
-            "allow_multiple": false
+            "allow_multiple": false,
+            "allow_other": false,
+            "type_constraint": "timestamp",
+            "logic": {},
+            "last_update_time": "2015-07-01T18:17:18.984452+00:00",
+            "node_id": "2a356dfc-2a87-4abe-9633-e524e00b5c15",
+            "id": "8e6e6905-3d18-4230-87ce-435fd074d421",
+            "required": false,
+            "allow_dont_know": false
         }
-    ],
-    "survey_version": 0
+    ]
 }
 ```
 
@@ -496,23 +481,12 @@ Example Response:
 ### <a name="delete-survey"></a> Delete a Survey
 
 ```
-DELETE /api/surveys/<Survey_UUID>
+DELETE /api/v0/surveys/<Survey_UUID>
 ```
 
-OR
+Delete requests have no response payload. A successful deletion will respond with an empty `204` No Content status code.
 
-```
-POST /api/surveys/<Survey_UUID> with parameter _method=DELETE
-```
-
-Example Response:
-```json
-{
-    "message": "Survey deleted"
-}
-```
-
-
+**Note**: Deletions are non-destructive; data is simply marked as deleted, and will no longer appear in standard queries.
 
 
 
@@ -521,93 +495,44 @@ Example Response:
 ### <a name="survey-submit"></a> Submit to a Survey
 
 ```
-POST /api/surveys/<Survey_UUID>/submit
+POST /api/v0/surveys/<Survey_UUID>/submit
 ```
-This endpoint allows for the creation of new submissions to a survey. It is equivalent to `POST /api/submissions`.
+This endpoint allows for the creation of new submissions to a survey. It is equivalent to `POST /api/v0/submissions`.
+
+A submission can have one of two `submission_type` values, either `unauthenticated` or `authenticated`. If a survey was created with `survey_type` = `enumerator_only`, then only `authenticated` submissions will be allowed. A survey created with `survey_type` = `public` will allow both `unauthenticated` and `authenticated` submissions.
 
 Example Request Body:
 ```json
 {
-    "submitter": "jwo",
-    "submitter_email": "test_email",
-    "survey_id": "b0816b52-204f-41d4-aaf0-ac6ae2970923",
+    "submitter_name": "regular",
+    "submission_type": "unauthenticated",
     "answers": [
         {
-            "question_id": "8bea838c-9373-410a-8510-cfda70469115",
-            "answer": 5,
-            "answer_metadata": {},
-            "is_type_exception": false
-        },
-        {
-            "question_id": "17d6976c-0bdc-4d72-accc-bfd8fc01be04",
-            "answer": "30d6aed1-ef7f-4db9-b4c1-fcbdfb99de2c",
-            "answer_metadata": {},
-            "is_type_exception": false
-        },
-        {
-            "question_id": "f80313a4-87a4-4502-886a-c37fc7287b0a",
-            "answer": {
-                "lat": 40.809146399999996,
-                "lon": -73.9596241
-            },
-            "answer_metadata": {},
-            "is_type_exception": false
+            "survey_node_id": "60e56824-910c-47aa-b5c0-71493277b43f",
+            "type_constraint": "integer",
+            "answer": 3
         }
-    ],
-    "save_time": "2015-04-30T14:43:33.443Z"
+    ]
 }
 ```
 
-Example Response:
+#### Example Response:
 ```json
 {
-    "survey_id": "b0816b52-204f-41d4-aaf0-ac6ae2970923",
-    "submitter_email": "test_email",
-    "save_time": "2015-04-30T14:43:33.443000+00:00",
-    "submission_time": "2015-04-30T14:43:35.179448+00:00",
-    "submission_id": "0ea18cfa-e839-4897-a312-e7fde0420a60",
+    "id": "8a4d237e-acb7-4696-a4fe-ce6322681483",
+    "deleted": false,
+    "survey_id": "cd7b041c-f2bf-4aac-b772-d63b6cd24cbc",
+    "save_time": "2015-07-01T18:58:36.862880+00:00",
+    "submission_time": "2015-07-01T18:58:36.862880+00:00",
+    "last_update_time": "2015-07-01T18:58:36.862880+00:00",
+    "submitter_name": "regular",
+    "submitter_email": "",
     "answers": [
         {
-            "answer": 5,
-            "question_title": "integer question",
-            "question_id": "8bea838c-9373-410a-8510-cfda70469115",
-            "answer_id": "67147eae-adb8-4ad5-98b9-27955beea372",
-            "choice_number": null,
-            "sequence_number": 1,
-            "answer_metadata": {},
-            "type_constraint_name": "integer",
-            "choice": null,
-            "is_type_exception": false
-        },
-        {
-            "answer": "30d6aed1-ef7f-4db9-b4c1-fcbdfb99de2c",
-            "question_title": "multiple choice question",
-            "answer_choice_metadata": {},
-            "question_id": "17d6976c-0bdc-4d72-accc-bfd8fc01be04",
-            "answer_id": "ca958d8f-8e99-4829-a599-c6c7656a7654",
-            "sequence_number": 2,
-            "choice_number": 2,
-            "type_constraint_name": "multiple_choice",
-            "choice": "choice 2",
-            "is_type_exception": false
-        },
-        {
-            "answer": [
-                -73.9596241,
-                40.8091464
-            ],
-            "question_title": "location question",
-            "question_id": "f80313a4-87a4-4502-886a-c37fc7287b0a",
-            "answer_id": "5dce47bd-4fd8-483e-aede-9231f1c14e5b",
-            "choice_number": null,
-            "sequence_number": 6,
-            "answer_metadata": {},
-            "type_constraint_name": "location",
-            "choice": null,
-            "is_type_exception": false
+            "response_type": "answer",
+            "response": 3
         }
-    ],
-    "submitter": "jwo"
+    ]
 }
 ```
 
@@ -620,72 +545,55 @@ Example Response:
 ### <a name="survey-submissions"></a> List Submissions to a Survey
 
 ```
-GET /api/surveys/<Survey_UUID>/submissions
+GET /api/v0/surveys/<Survey_UUID>/submissions
 ```
 
 #### Parameters
 | Name | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| fields | string | all fields | A comma-delimited list of submission properties that should be returned. |
 | offset | integer | 0 | The offset of the result set. |
 | limit | integer | 100 | Limits the number of results in the result set. |
-| search | string OR regex |  | A string or regex to search on. |
-| regex | boolean | false | Whether or not to parse the search param as a regex. |
-| search_fields | string |  | A comma-delimited list of submission properties that should be searched. |
 | order_by | string | created_on:DESC | A comma-delimited list of submission properties with order direction, e.g. survey_title:ASC,created_on:DESC |
 | draw | integer |  | If included in the request, the `draw` parameter will be returned in the response unaltered. |
 
 *Note: All parameters are optional.*
 
-If there is an error, return an **error** property as a string.
+If there is an error, the response will contain a single `error` property containing the error message.
 
-Example Response:
+#### Example Response:
 ```json
 {
-    "error": "Some optional error message, if there is an error.",
+    "survey_id": "cd7b041c-f2bf-4aac-b772-d63b6cd24cbc",
     "draw": 12345,
     "offset": 10,
     "limit": 10,
-    "filtered_entries": 34839,
-    "total_entries": 40629,
     "submissions": [
         {
+            "id": "e9f40635-c114-4f9f-bac5-657ef21692a3",
+            "deleted": false,
             "survey_id": "b0816b52-204f-41d4-aaf0-ac6ae2970923",
-            "survey_title": "test_title",
-            "submitter": "jwo",
-            "submission_id": "2fdae261-c5be-4c0b-8464-09f74708e5af",
-            "submission_time": "2015-04-28T15:52:05.456000+00:00",
+            "save_time": "2015-07-01T18:17:18.984452+00:00",
+            "submission_time": "2015-03-24T00:00:00+00:00",
+            "last_update_time": "2015-07-01T18:17:18.984452+00:00",
+            "submitter_name": "regular",
+            "submitter_email": "",
+            "answers": []
+        },
+        {
+            "id": "8a4d237e-acb7-4696-a4fe-ce6322681483",
+            "deleted": false,
+            "survey_id": "cd7b041c-f2bf-4aac-b772-d63b6cd24cbc",
+            "save_time": "2015-07-01T18:58:36.862880+00:00",
+            "submission_time": "2015-07-01T18:58:36.862880+00:00",
+            "last_update_time": "2015-07-01T18:58:36.862880+00:00",
+            "submitter_name": "regular",
+            "submitter_email": "",
             "answers": [
                 {
-                    "is_type_exception": false,
-                    "choice": null,
-                    "type_constraint_name": "integer",
-                    "question_title": "integer question",
-                    "question_id": "8bea838c-9373-410a-8510-cfda70469115",
-                    "sequence_number": 1,
-                    "answer": 5,
-                    "choice_number": null,
-                    "answer_metadata": {},
-                    "answer_id": "01207c54-e520-44c5-8ea7-d128c50bd8bb"
-                },
-                {
-                    "is_type_exception": false,
-                    "choice": null,
-                    "type_constraint_name": "location",
-                    "question_title": "location question",
-                    "question_id": "f80313a4-87a4-4502-886a-c37fc7287b0a",
-                    "sequence_number": 6,
-                    "answer": [
-                        -73.9598084,
-                        40.8093621
-                    ],
-                    "choice_number": null,
-                    "answer_metadata": {},
-                    "answer_id": "b9f3803a-2aa8-4120-81ad-4f8e3839dc8f"
+                    "response_type": "answer",
+                    "response": 3
                 }
-            ],
-            "submitter_email": "anon@anon.org",
-            "save_time": "2015-04-28T15:52:03.673000+00:00"
+            ]
         }
     ]
 }
@@ -694,10 +602,10 @@ Example Response:
 ### <a name="survey-stats"></a> Get Stats for a Single Survey
 
 ```
-GET /api/surveys/<Survey_UUID>/stats
+GET /api/v0/surveys/<Survey_UUID>/stats
 ```
 
-Example Response:
+#### Example Response:
 ```json
 {
     "latest_submission_time": "2015-04-28T15:52:05.456000+00:00",
@@ -710,7 +618,7 @@ Example Response:
 ### <a name="all-surveys-activity"></a> Get Submission Activity for All Surveys
 
 ```
-GET /api/surveys/activity
+GET /api/v0/surveys/activity
 ```
 Retrieve the number of submissions per day accross all surveys, ordered by date:ASC.
 
@@ -721,7 +629,7 @@ Retrieve the number of submissions per day accross all surveys, ordered by date:
 
 *Note: All parameters are optional.*
 
-Example Response:
+#### Example Response:
 ```json
 {
     "activity": [
@@ -740,7 +648,7 @@ Example Response:
 ### <a name="single-survey-activity"></a> Get Submission Activity for a Single Survey
 
 ```
-GET /api/surveys/<Survey_UUID>/activity
+GET /api/v0/surveys/<Survey_UUID>/activity
 ```
 Retrieve the number of submissions per day for a single surveys, ordered by date:ASC.
 
@@ -751,7 +659,7 @@ Retrieve the number of submissions per day for a single surveys, ordered by date
 
 *Note: All parameters are optional.*
 
-Example Response:
+#### Example Response:
 ```json
 {
     "activity": [
@@ -766,256 +674,3 @@ Example Response:
     ]
 }
 ```
-
-
-### <a name="question-types"></a> Question and Answer Objects
-
-Below are examples of question and answer objects for each available question type (i.e. `type_constraint_name`).
-
-The `allow_dont_know` logic property indicates that this question should offer an "I don't know the answer" option on the user interface. It is functionally equivilant to the `allow_other` option, but operationally allows for a distinction between a known and unknown answer, and gives enumerators the opportunity to add additional information.
-
-#### <a name="question-text"></a> Text
-```
-// Question
-{
-    "question_id": "<Question_UUID>",
-    "question_title": "Description",
-    "hint": "",
-    "sequence_number": 0,
-    "allow_multiple": false,
-    "type_constraint_name": "text",
-    "logic": {
-        "required": false,
-        "allow_other": false,
-        "allow_dont_know": true
-    },
-    "choices": [],
-    "branches": []
-}
-
-// Answer
-{
-    "answer_id": "<Answer_UUID>",
-    "question_id": "<Question_UUID>",
-    "type_constraint_name": "text",
-    "answer": "Howdy!",
-    "choice": null,
-    "choice_number: null,
-    "is_type_exception": false
-}
-```
-
-
-#### <a name="question-integer"></a> Integer
-```
-// Question
-{
-    "question_id": "<Question_UUID>",
-    "question_title": "Number from 5 to 10",
-    "hint": "",
-    "sequence_number": 0,
-    "allow_multiple": false,
-    "type_constraint_name": "integer",
-    "logic": {
-        "required": false,
-        "allow_other": false,
-        "allow_dont_know": true
-    },
-    "choices": [],
-    "branches": []
-}
-
-// Answer
-{
-    "answer_id": "<Answer_UUID>",
-    "question_id": "<Question_UUID>",
-    "type_constraint_name": "integer",
-    "answer": 6,
-    "choice": null,
-    "choice_number: null,
-    "is_type_exception": false
-}
-```
-
-
-#### <a name="question-decimal"></a> Decimal
-```
-// Question
-{
-    "question_id": "<Question_UUID>",
-    "question_title": "Ratio of teachers to kids",
-    "hint": "",
-    "sequence_number": 0,
-    "allow_multiple": false,
-    "type_constraint_name": "decimal",
-    "logic": {
-        "required": false,
-        "allow_other": false,
-        "allow_dont_know": true
-    },
-    "choices": [],
-    "branches": []
-}
-
-// Answer
-{
-    "answer_id": "<Answer_UUID>",
-    "question_id": "<Question_UUID>",
-    "type_constraint_name": "decimal",
-    "answer": 0.047,
-    "choice": null,
-    "choice_number: null,
-    "is_type_exception": false
-}
-```
-
-
-#### <a name="question-date"></a> Date
-```
-// Question
-{
-    "question_id": "<Question_UUID>",
-    "question_title": "Date",
-    "hint": "",
-    "sequence_number": 0,
-    "allow_multiple": false,
-    "type_constraint_name": "date",
-    "logic": {
-        "required": false,
-        "allow_other": false,
-        "allow_dont_know": true
-    },
-    "choices": [],
-    "branches": []
-}
-
-// Answer
-{
-    "answer_id": "<Answer_UUID>",
-    "question_id": "<Question_UUID>",
-    "type_constraint_name": "date",
-    "answer": "1970-01-15",
-    "choice": null,
-    "choice_number: null,
-    "is_type_exception": false
-}
-```
-
-The date should be given as `"YYYY-MM-DD"` - year, month, date
-
-
-#### <a name="question-time"></a> Time (with timezone)
-```
-// Question
-{
-    "question_id": "<Question_UUID>",
-    "question_title": "Time",
-    "hint": "",
-    "sequence_number": 0,
-    "allow_multiple": false,
-    "type_constraint_name": "time",
-    "logic": {
-        "required": false,
-        "allow_other": false,
-        "allow_dont_know": true
-    },
-    "choices": [],
-    "branches": []
-}
-
-// Answer
-{
-    "answer_id": "<Answer_UUID>",
-    "question_id": "<Question_UUID>",
-    "type_constraint_name": "time",
-    "answer": "12:59:00-04:00",
-    "choice": null,
-    "choice_number: null,
-    "is_type_exception": false
-}
-```
-
-The time should be given as `"HH:MM:SS{+,-}UTC"` - hour, minute, second, UTC offset. See http://en.wikipedia.org/wiki/ISO_8601
-
-If seconds are not provided (`HH:MM{+,-}UTC`, `12:59-04:00`), the default is 0. The response answer will look like `HH:MM:00{+,-}UTC`
-
-If the UTC offset is not provided, I believe the default is the time zone of the database... which is probably not what you want. At all.
-
-
-#### <a name="question-multiple-choice"></a> Multiple Choice
-```
-// Question
-{
-    "question_id": "<Question_UUID>",
-    "question_title": "Pick one",
-    "hint": "",
-    "sequence_number": 0,
-    "allow_multiple": false,    
-    "type_constraint_name": "multiple_choice",
-    "logic": {
-        "required": false,
-        "allow_other": false,
-        "allow_dont_know": true
-    },
-    "choices": [{
-                     "question_choice_id": "<Question_Choice_UUID>",
-                     "choice": "bananas"
-                },
-                {
-                     "question_choice_id": "<Question_Choice_UUID>",
-                     "choice": "apples"
-                },
-                {
-                     "question_choice_id": "<Question_Choice_UUID>",
-                     "choice": "pears"
-                }]
-}
-
-// Answer
-{
-    "answer_id": "<Answer_UUID>",
-    "question_id": "<Question_UUID>",
-    "type_constraint_name": "multiple_choice",
-    "question_choice_id": "<Question_Choice_UUID>",
-    "choice": "bananas",
-    "choice_number": 0,
-    "is_type_exception": false
-}
-```
-
-If `allow_other` is true, an answer can either be a `question_choice_id` (if `is_type_exception` is false) or some other value (if `is_type_exception` is true).
-
-
-#### <a name="question-location"></a> Location
-```
-// Question
-{
-    "question_id": "<Question_UUID>",
-    "question_title": "Location",
-    "hint": "",
-    "sequence_number": 0,
-    "allow_multiple": false,
-    "type_constraint_name": "location",
-    "logic": {
-        "required": false,
-        "allow_other": false,
-        "allow_dont_know": true
-    },
-    "choices": [],
-    "branches": []
-}
-
-// Answer
-{
-    "answer_id": "<Answer_UUID>",
-    "question_id": "<Question_UUID>",
-    "type_constraint_name": "location",
-    "answer": [<longitude>, <latitude>],
-    "choice": null,
-    "choice_number: null,
-    "is_type_exception": false
-}
-```
-
-#### <a name="question-facility"></a> Facility
-**TODO:** Add the question/answer for Facility-type questions.
