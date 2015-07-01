@@ -19,6 +19,7 @@ GET /api/v0/nodes
 | ---- | ---- | ------- | ----------- |
 | offset | integer | 0 | The offset of the result set. |
 | limit | integer |  | Limits the number of results in the result set. |
+| type | string |  | Filters on the `type_constraint` property of the Node. |
 | draw | integer |  | If included in the request, the `draw` parameter will be returned in the response unaltered. |
 
 #### Planned Parameters (Not Implemented)
@@ -29,6 +30,7 @@ GET /api/v0/nodes
 | regex | boolean | false | Whether or not to parse the search param as a regex. |
 | search_fields | string | title | A comma-delimited list of node properties that should be searched. |
 | order_by | string | created_on:DESC | A comma-delimited list of node properties with order direction, e.g. title:ASC,created_on:DESC |
+
 *Note: All parameters are optional.*
 
 If there is an error, the response will contain a single `error` property containing the error message.
