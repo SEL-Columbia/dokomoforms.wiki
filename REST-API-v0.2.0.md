@@ -1,6 +1,6 @@
 ## Dokomo REST API
 
-Dokomo forms provides a RESTful API through which applications can interact with the system. The Dokomo application itself makes extensive use of the API in order to submit completed surveys and otherwise interact with clients.
+Dokomo provides a RESTful API through which applications can interact with the system. The Dokomo application itself makes extensive use of the API in order to submit completed surveys and otherwise interact with clients.
 
 **At present, JSON is the only supported media type.**
 
