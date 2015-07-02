@@ -38,9 +38,13 @@ If there is an error, the response will contain a single `error` property contai
 The response will consist of an object with a `nodes` property that contains the array of Node objects, as well as a handful of meta data properties:
 
 `limit`: If a limit query arguments was supplied in the request, it is reflected in the response
+
 `offset`: If a offset query arguments was supplied in the request, it is reflected in the response
+
 `total_entries`: The total number of nodes *before* filtering
+
 `filtered_entries`: The number of nodes *after* filtering
+
 `draw`: If a draw query arguments was supplied in the request, it is reflected in the response
 
 
