@@ -6,7 +6,9 @@ Dokomo forms provides a RESTful API through which applications can interact with
 
 ### Authentication
 
-Authentication is done through normal login + session cookies. Later we may add in HTTP Basic Auth to support other clients. API requests can also be performed with a valid API Token.
+Authentication is done through normal login + session cookies or through an API token. Later we may add in HTTP Basic Auth to support other clients.
+
+There are only two API endpoints which are available *without* requiring authentication. If a Survey is public (i.e. has `survey_type` = "public"), it can be fetched using the single survey endpoint. Likewise, Submissions can be created via the API for public Surveys without authentication.
 
 ### Requests, Responses, and Errors
 
