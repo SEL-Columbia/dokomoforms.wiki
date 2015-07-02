@@ -10,7 +10,7 @@ Nodes are standalone objects which represent a single question. A Node can be on
 When a Survey is created, Nodes (think "question definition") are associated with it through a SurveyNode. The SurveyNode can be thought of as a specific instance of a Node -- it is the linking object between the Node and the Survey. This allows multiple Surveys to include a certain question while maintaining the ability to identify the question by a unique ID, which simplifies the aggregation of answers and makes the data easy to work with.
 
 ### <a name="list-nodes"></a> List Nodes
-
+*Requires Authentication*
 ```
 GET /api/v0/nodes
 ```
@@ -41,9 +41,9 @@ The response will consist of an object with a `nodes` property that contains the
 
 `offset`: If a offset query arguments was supplied in the request, it is reflected in the response
 
-`total_entries`: The total number of nodes *before* filtering
+(NOT YET IMPLEMENTED) `total_entries`: The total number of nodes *before* filtering
 
-`filtered_entries`: The number of nodes *after* filtering
+(NOT YET IMPLEMENTED) `filtered_entries`: The number of nodes *after* filtering
 
 `draw`: If a draw query arguments was supplied in the request, it is reflected in the response
 
@@ -131,7 +131,7 @@ The response will consist of an object with a `nodes` property that contains the
 ```
 
 ### <a name="single-node"></a> Get a Single Node
-
+*Requires Authentication*
 ```
 /api/v0/nodes/<Node_UUID>
 ```
@@ -159,7 +159,7 @@ The response will consist of an object with a `nodes` property that contains the
 ```
 
 ### <a name="create-node"></a> Create a New Node
-
+*Requires Authentication*
 ```
 POST /api/v0/nodes
 ```
@@ -282,7 +282,7 @@ Multiple Choice nodes have a `choices` property:
 ```
 
 ### <a name="delete-node"></a> Delete Node
-
+*Requires Authentication*
 ```
 DELETE /api/v0/nodes/<Node_UUID>
 ```
