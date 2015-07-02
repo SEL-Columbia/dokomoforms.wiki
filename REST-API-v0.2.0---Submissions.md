@@ -4,21 +4,21 @@
 2. [Get a Single Submission](#single-submission)
 3. [Create a New Submission](#create-submission)
 4. [Delete a Submission](#delete-submission)
-
+5. [More About Answers](#answers)
 
 ### <a name="list-submissions"></a> List Submissions
 
 ```
 GET /api/v0/submissions
 ```
-#### Implemented Parameters
+#### Implemented Query Parameters
 | Name | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | offset | integer | 0 | The offset of the result set. |
 | limit | integer |  | Limits the number of results in the result set. |
 | draw | integer |  | If included in the request, the `draw` parameter will be returned in the response unaltered. |
 
-#### Planned Parameters (Not Implemented)
+#### Planned Query Parameters (Not Implemented)
 | Name | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | fields | string | all fields | A comma-delimited list of submission properties that should be returned. |
@@ -30,11 +30,22 @@ GET /api/v0/submissions
 
 If there is an error, the response will contain a single `error` property containing the error message.
 
+The response will consist of an object with a `submissions` property that contains the array of Submission objects, as well as a handful of meta data properties:
+
+`limit`: If a limit query arguments was supplied in the request, it is reflected in the response
+`offset`: If a offset query arguments was supplied in the request, it is reflected in the response
+`total_entries`: The total number of Submissions *before* filtering
+`filtered_entries`: The number of Submissions *after* filtering
+`draw`: If a draw query arguments was supplied in the request, it is reflected in the response
+
 #### Example Response:
 ```json
 {
     "limit": 4,
     "offset": 5,
+    "total_entries": 1200,
+    "filtered_entries": 112,
+    "draw": 12403,
     "submissions": [
         {
             "id": "68186c3e-ebdc-4d76-9d52-a917d2e088b7",
@@ -139,7 +150,7 @@ This endpoint is equivalent to `POST /api/v0/surveys/<Survey_UUID>/submit`, exce
 
 A submission can have one of two `submission_type` values, either `unauthenticated` or `authenticated`. If a survey was created with `survey_type` = `enumerator_only`, then only `authenticated` submissions will be allowed. A survey created with `survey_type` = `public` will allow both `unauthenticated` and `authenticated` submissions.
 
-#### Example Request Body:
+#### Example Request Body (normal answer):
 ```json
 {
     "survey_id": "b0816b52-204f-41d4-aaf0-ac6ae2970923",
@@ -149,7 +160,48 @@ A submission can have one of two `submission_type` values, either `unauthenticat
         {
             "survey_node_id": "60e56824-910c-47aa-b5c0-71493277b43f",
             "type_constraint": "integer",
-            "answer": 3
+            "response": {
+                "response_type": "answer",
+                "response": 3
+            }
+        }
+    ]
+}
+```
+
+#### Example Request Body ('other' answer):
+```json
+{
+    "survey_id": "b0816b52-204f-41d4-aaf0-ac6ae2970923",
+    "submitter_name": "regular",
+    "submission_type": "unauthenticated",
+    "answers": [
+        {
+            "survey_node_id": "60e56824-910c-47aa-b5c0-71493277b43f",
+            "type_constraint": "multiple_choice",
+            "response": {
+                "response_type": "other",
+                "response": "A different option."
+            }
+        }
+    ]
+}
+```
+
+#### Example Request Body ('dont_know' answer):
+```json
+{
+    "survey_id": "b0816b52-204f-41d4-aaf0-ac6ae2970923",
+    "submitter_name": "regular",
+    "submission_type": "unauthenticated",
+    "answers": [
+        {
+            "survey_node_id": "60e56824-910c-47aa-b5c0-71493277b43f",
+            "type_constraint": "multiple_choice",
+            "response": {
+                "response_type": "dont_know",
+                "response": "There is no sign indicating the name."
+            }
         }
     ]
 }
@@ -189,9 +241,26 @@ Delete requests have no response payload. A successful deletion will respond wit
 
 ### <a name="answers"></a> Answers
 
-Answer objects contain two properties, `response_type` and `response`. The `response_type` can be "answer", "other", and "dont_know", each indicating which type of response was provided. If "answer", the `response` will contain an answer of the type corresponding to the `type_constraint` defined by the associated Node. If "other" or "dont_know", the `response` value will be a string containing the supplied supplemental response info entered by the user, if it is present.
+Answer objects contain two properties, `response_type` and `response`. The `response_type` can be "answer", "other", or "dont_know", each indicating which type of response was provided. If "answer", the `response` will contain an answer of the type corresponding to the `type_constraint` defined by the associated Node. If "other" or "dont_know", the `response` value will be a string containing the supplied supplemental response info entered by the user, if it is present.
 
-#### Example:
+When creating a submission, the Answer object must contain a `survey_node_id` and a `type_constraint`.
+
+#### Example (within Create Submission Request):
+**Note:** The array of answers will always be embedded within a Submission response.
+```json
+"answers": [
+    {
+        "survey_node_id": "60e56824-910c-47aa-b5c0-71493277b43f",
+        "type_constraint": "multiple_choice",
+        "response": {
+            "response_type": "dont_know",
+            "response": "There is no sign indicating the name."
+        }
+    }
+]
+```
+
+#### Example (within Submission Response):
 **Note:** The array of answers will always be embedded within a Submission response.
 ```json
 "answers": [
