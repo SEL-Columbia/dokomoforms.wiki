@@ -17,6 +17,7 @@
 
 ### <a name="list-surveys"></a> List Surveys
 
+*Requires Authentication*
 ```
 GET /api/v0/surveys
 ```
@@ -45,9 +46,13 @@ If there is an error, the response will contain a single `error` property contai
 The response will consist of an object with a `surveys` property that contains the array of Survey objects, as well as a handful of meta data properties:
 
 `limit`: If a limit query arguments was supplied in the request, it is reflected in the response
+
 `offset`: If a offset query arguments was supplied in the request, it is reflected in the response
-`total_entries`: The total number of Surveys *before* filtering
-`filtered_entries`: The number of Surveys *after* filtering
+
+(NOT YET IMPLEMENTED) `total_entries`: The total number of Surveys *before* filtering
+
+(NOT YET IMPLEMENTED) `filtered_entries`: The number of Surveys *after* filtering
+
 `draw`: If a draw query arguments was supplied in the request, it is reflected in the response
 
 
@@ -227,7 +232,7 @@ If a question's `type_constraint` is `multiple_choice` there will be a `choices`
 
 
 ### <a name="single-survey"></a> Get a Single Survey
-
+*Requires Authentication for Surveys with `survey_type` = `enumerator_only`*
 ```
 GET /api/v0/surveys/<Survey_UUID>
 ```
@@ -279,7 +284,7 @@ GET /api/v0/surveys/<Survey_UUID>
 
 
 ### <a name="create-survey"></a> Create a New Survey
-
+*Requires Authentication*
 ```
 POST /api/v0/surveys
 ```
@@ -401,8 +406,8 @@ node objects containing existing node ids, or by passing full node definitions w
 
 
 ### <a name="update-survey"></a> Update an Existing Survey
+*Requires Authentication*
 **TODO:** Figure out exactly how updates to a survey should work internally.
-
 ```
 PUT /api/v0/surveys/<Survey_UUID>
 ```
@@ -499,7 +504,7 @@ Example Request Body:
 
 
 ### <a name="delete-survey"></a> Delete a Survey
-
+*Requires Authentication*
 ```
 DELETE /api/v0/surveys/<Survey_UUID>
 ```
@@ -513,7 +518,7 @@ Delete requests have no response payload. A successful deletion will respond wit
 
 
 ### <a name="survey-submit"></a> Submit to a Survey
-
+*Requires Authentication for Surveys with `survey_type` = `enumerator_only`*
 ```
 POST /api/v0/surveys/<Survey_UUID>/submit
 ```
@@ -604,7 +609,7 @@ A submission can have one of two `submission_type` values, either `unauthenticat
 
 
 ### <a name="survey-submissions"></a> List Submissions to a Survey
-
+*Requires Authentication*
 ```
 GET /api/v0/surveys/<Survey_UUID>/submissions
 ```
@@ -628,13 +633,29 @@ GET /api/v0/surveys/<Survey_UUID>/submissions
 
 If there is an error, the response will contain a single `error` property containing the error message.
 
+The response will consist of an object with a `submissions` property that contains the array of Submission objects, as well as a handful of meta data properties:
+
+`survey_id`: The ID of the Survey for which Submissions are being listed
+
+`limit`: If a limit query arguments was supplied in the request, it is reflected in the response
+
+`offset`: If a offset query arguments was supplied in the request, it is reflected in the response
+
+(NOT YET IMPLEMENTED) `total_entries`: The total number of Submissions *before* filtering
+
+(NOT YET IMPLEMENTED) `filtered_entries`: The number of Submissions *after* filtering
+
+`draw`: If a draw query arguments was supplied in the request, it is reflected in the response
+
 #### Example Response:
 ```json
 {
     "survey_id": "cd7b041c-f2bf-4aac-b772-d63b6cd24cbc",
-    "draw": 12345,
-    "offset": 10,
-    "limit": 10,
+    "limit": 4,
+    "offset": 5,
+    "total_entries": 1200,
+    "filtered_entries": 112,
+    "draw": 12403,
     "submissions": [
         {
             "id": "e9f40635-c114-4f9f-bac5-657ef21692a3",
@@ -668,7 +689,7 @@ If there is an error, the response will contain a single `error` property contai
 ```
 
 ### <a name="survey-stats"></a> Get Stats for a Single Survey
-
+*Requires Authentication*
 ```
 GET /api/v0/surveys/<Survey_UUID>/stats
 ```
@@ -684,7 +705,7 @@ GET /api/v0/surveys/<Survey_UUID>/stats
 ```
 
 ### <a name="all-surveys-activity"></a> Get Submission Activity for All Surveys
-
+*Requires Authentication*
 ```
 GET /api/v0/surveys/activity
 ```
@@ -714,7 +735,7 @@ Retrieve the number of submissions per day accross all surveys, ordered by date:
 ```
 
 ### <a name="single-survey-activity"></a> Get Submission Activity for a Single Survey
-
+*Requires Authentication*
 ```
 GET /api/v0/surveys/<Survey_UUID>/activity
 ```
