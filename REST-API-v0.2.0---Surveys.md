@@ -21,14 +21,14 @@
 GET /api/v0/surveys
 ```
 
-#### Implemented Parameters
+#### Implemented Query Parameters
 | Name | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | offset | integer | 0 | The offset of the result set. |
 | limit | integer |  | Limits the number of results in the result set. |
 | draw | integer |  | If included in the request, the `draw` parameter will be returned in the response unaltered. |
 
-#### Planned Parameters (Not Implemented)
+#### Planned Query Parameters (Not Implemented)
 | Name | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | fields | string | all fields | A comma-delimited list of survey properties that should be returned. |
@@ -42,12 +42,23 @@ GET /api/v0/surveys
 
 If there is an error, the response will contain a single `error` property containing the error message.
 
+The response will consist of an object with a `surveys` property that contains the array of Survey objects, as well as a handful of meta data properties:
+
+`limit`: If a limit query arguments was supplied in the request, it is reflected in the response
+`offset`: If a offset query arguments was supplied in the request, it is reflected in the response
+`total_entries`: The total number of Surveys *before* filtering
+`filtered_entries`: The number of Surveys *after* filtering
+`draw`: If a draw query arguments was supplied in the request, it is reflected in the response
+
+
 #### Example Response:
 ```json
 {
     "draw": 12345,
     "offset": 10,
-    "limit": 10,
+    "limit": 2,
+    "filtered_entries": 198,
+    "total_entries": 1200,
     "surveys": [
         {
             "id": "8d0d6d6e-6519-4793-8575-d7ababad7dcb",
@@ -510,20 +521,61 @@ This endpoint allows for the creation of new submissions to a survey. It is equi
 
 A submission can have one of two `submission_type` values, either `unauthenticated` or `authenticated`. If a survey was created with `survey_type` = `enumerator_only`, then only `authenticated` submissions will be allowed. A survey created with `survey_type` = `public` will allow both `unauthenticated` and `authenticated` submissions.
 
-Example Request Body:
+#### Example Request Body (normal answer):
 ```json
 {
+    "survey_id": "b0816b52-204f-41d4-aaf0-ac6ae2970923",
     "submitter_name": "regular",
     "submission_type": "unauthenticated",
     "answers": [
         {
             "survey_node_id": "60e56824-910c-47aa-b5c0-71493277b43f",
             "type_constraint": "integer",
-            "answer": 3
+            "response": {
+                "response_type": "answer",
+                "response": 3
+            }
         }
     ]
 }
 ```
+
+#### Example Request Body ('other' answer):
+```json
+{
+    "survey_id": "b0816b52-204f-41d4-aaf0-ac6ae2970923",
+    "submitter_name": "regular",
+    "submission_type": "unauthenticated",
+    "answers": [
+        {
+            "survey_node_id": "60e56824-910c-47aa-b5c0-71493277b43f",
+            "type_constraint": "multiple_choice",
+            "response": {
+                "response_type": "other",
+                "response": "A different option."
+            }
+        }
+    ]
+}
+```
+
+#### Example Request Body ('dont_know' answer):
+```json
+{
+    "survey_id": "b0816b52-204f-41d4-aaf0-ac6ae2970923",
+    "submitter_name": "regular",
+    "submission_type": "unauthenticated",
+    "answers": [
+        {
+            "survey_node_id": "60e56824-910c-47aa-b5c0-71493277b43f",
+            "type_constraint": "multiple_choice",
+            "response": {
+                "response_type": "dont_know",
+                "response": "There is no sign indicating the name."
+            }
+        }
+    ]
+}
 
 #### Example Response:
 ```json
@@ -557,14 +609,14 @@ Example Request Body:
 GET /api/v0/surveys/<Survey_UUID>/submissions
 ```
 
-#### Implemented Parameters
+#### Implemented Query Parameters
 | Name | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | offset | integer | 0 | The offset of the result set. |
 | limit | integer | 100 | Limits the number of results in the result set. |
 | draw | integer |  | If included in the request, the `draw` parameter will be returned in the response unaltered. |
 
-#### Planned Parameters (Not Implemented)
+#### Planned Query Parameters (Not Implemented)
 | Name | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | search | string OR regex |  | A string or regex to search on. |
