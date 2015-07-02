@@ -7,7 +7,7 @@
 5. [More About Answers](#answers)
 
 ### <a name="list-submissions"></a> List Submissions
-
+*Requires Authentication*
 ```
 GET /api/v0/submissions
 ```
@@ -33,9 +33,13 @@ If there is an error, the response will contain a single `error` property contai
 The response will consist of an object with a `submissions` property that contains the array of Submission objects, as well as a handful of meta data properties:
 
 `limit`: If a limit query arguments was supplied in the request, it is reflected in the response
+
 `offset`: If a offset query arguments was supplied in the request, it is reflected in the response
-`total_entries`: The total number of Submissions *before* filtering
-`filtered_entries`: The number of Submissions *after* filtering
+
+(NOT YET IMPLEMENTED) `total_entries`: The total number of Submissions *before* filtering
+
+(NOT YET IMPLEMENTED) `filtered_entries`: The number of Submissions *after* filtering
+
 `draw`: If a draw query arguments was supplied in the request, it is reflected in the response
 
 #### Example Response:
@@ -229,7 +233,7 @@ A submission can have one of two `submission_type` values, either `unauthenticat
 
 
 ### <a name="delete-submission"></a> Delete Submission
-
+*Requires Authentication*
 ```
 DELETE /api/v0/submissions/<Submission_UUID>
 ```
@@ -239,7 +243,7 @@ Delete requests have no response payload. A successful deletion will respond wit
 **Note**: Deletions are non-destructive; data is simply marked as deleted, and will no longer appear in standard queries.
 
 
-### <a name="answers"></a> Answers
+### <a name="answers"></a> More About Answers
 
 Answer objects contain two properties, `response_type` and `response`. The `response_type` can be "answer", "other", or "dont_know", each indicating which type of response was provided. If "answer", the `response` will contain an answer of the type corresponding to the `type_constraint` defined by the associated Node. If "other" or "dont_know", the `response` value will be a string containing the supplied supplemental response info entered by the user, if it is present.
 
@@ -270,3 +274,4 @@ When creating a submission, the Answer object must contain a `survey_node_id` an
     }
 ]
 ```
+
