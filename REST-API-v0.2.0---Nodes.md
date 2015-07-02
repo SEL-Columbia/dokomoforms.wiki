@@ -14,7 +14,7 @@ When a Survey is created, Nodes (think "question definition") are associated wit
 ```
 GET /api/v0/nodes
 ```
-#### Implemented Parameters
+#### Implemented Query Parameters
 | Name | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | offset | integer | 0 | The offset of the result set. |
@@ -22,7 +22,7 @@ GET /api/v0/nodes
 | type | string |  | Filters on the `type_constraint` property of the Node. |
 | draw | integer |  | If included in the request, the `draw` parameter will be returned in the response unaltered. |
 
-#### Planned Parameters (Not Implemented)
+#### Planned Query Parameters (Not Implemented)
 | Name | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | fields | string | all fields | A comma-delimited list of node properties that should be returned. |
@@ -34,6 +34,15 @@ GET /api/v0/nodes
 *Note: All parameters are optional.*
 
 If there is an error, the response will contain a single `error` property containing the error message.
+
+The response will consist of an object with a `nodes` property that contains the array of Node objects, as well as a handful of meta data properties:
+
+`limit`: If a limit query arguments was supplied in the request, it is reflected in the response
+`offset`: If a offset query arguments was supplied in the request, it is reflected in the response
+`total_entries`: The total number of nodes *before* filtering
+`filtered_entries`: The number of nodes *after* filtering
+`draw`: If a draw query arguments was supplied in the request, it is reflected in the response
+
 
 #### Example Response:
 ```json
