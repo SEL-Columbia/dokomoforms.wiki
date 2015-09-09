@@ -6,11 +6,11 @@
 4. [Update a User](#update-user)
 4. [Delete a User](#delete-user)
 
-Users in the Dokomo application can exist as one of two roles, **admin** or **enumerator**. 
+Users in the Dokomo application can exist as one of two roles, **administrator** or **enumerator**. 
 
-Admins have full access to create, read, updated, and delete data in the system through both the administrative area of the application and the API. 
+Admins have full access to create, read, updated, and delete data in the system through both the administration area of the application and the API. 
 
-Enumerators are assigned to surveys by an admin, and can only submit data to surveys to which they've been assigned. They have no other permissions in the system.
+Enumerators are assigned to surveys by an administrator, and can only submit data to surveys to which they've been assigned. They have no other permissions in the system.
 
 ### <a name="list-users"></a> List Users
 *Requires Authentication*
@@ -57,23 +57,27 @@ The response will consist of an object with a `users` property that contains the
             "id": "8e6e6905-3d18-4230-87ce-435fd074d421",
             "deleted": false,
             "name": "Test McPhearson",
-            "emails": {
-                "address": "test@dokomodata.org"
-            },
+            "emails": [
+                "test@dokomodata.org"
+            ],
             "preferences": {
                 "default_language": "English"
             },
-            "role": "admin",
-            "allowed_surveys": [],
+            "role": "administrator",
+            "allowed_surveys": [
+                "1e6e6905-3d18-4230-87ce-435fd074d421",
+                "2e6e6905-3d18-4230-87ce-435fd074d421",
+                "3e6e6905-3d18-4230-87ce-435fd074d421"
+            ],
             "last_update_time": "2015-07-01T18:17:18.984452+00:00"
         },
         {
             "id": "7e6e6905-3d18-4230-87ce-435fd074d412",
             "deleted": false,
             "name": "Mac Testerson",
-            "emails": {
-                "address": "mact@dokomodata.org"
-            },
+            "emails": [
+                "mact@dokomodata.org"
+            ],
             "preferences": {
                 "default_language": "English"
             },
@@ -97,13 +101,13 @@ The response will consist of an object with a `users` property that contains the
     "id": "8e6e6905-3d18-4230-87ce-435fd074d421",
     "deleted": false,
     "name": "Test McPhearson",
-    "emails": {
-        "address": "test@dokomodata.org"
-    },
+    "emails": [
+        "test@dokomodata.org"
+    ],
     "preferences": {
         "default_language": "English"
     },
-    "role": "admin",
+    "role": "administrator",
     "allowed_surveys": [],
     "last_update_time": "2015-07-01T18:17:18.984452+00:00"
 }
@@ -119,13 +123,13 @@ POST /api/v0/users
 ```json
 {
     "name": "Test McPhearson",
-    "emails": {
-        "address": "test@dokomodata.org"
-    },
+    "emails": [
+        "test@dokomodata.org"
+    ],
     "preferences": {
         "default_language": "English"
     },
-    "role": "admin",
+    "role": "administrator",
     "allowed_surveys": []
 }
 ```
@@ -136,13 +140,13 @@ POST /api/v0/users
     "id": "8e6e6905-3d18-4230-87ce-435fd074d421",
     "deleted": false,
     "name": "Test McPhearson",
-    "emails": {
-        "address": "test@dokomodata.org"
-    },
+    "emails": [
+        "test@dokomodata.org"
+    ],
     "preferences": {
         "default_language": "English"
     },
-    "role": "admin",
+    "role": "administrator",
     "allowed_surveys": [],
     "last_update_time": "2015-07-01T18:17:18.984452+00:00"
 }
@@ -169,13 +173,13 @@ PUT /api/v0/users/<User_UUID>
     "id": "8e6e6905-3d18-4230-87ce-435fd074d421",
     "deleted": false,
     "name": "Test McPhearson",
-    "emails": {
-        "address": "test@dokomodata.org"
-    },
+    "emails": [
+        "test@dokomodata.org"
+    ],
     "preferences": {
         "default_language": "Español"
     },
-    "role": "admin",
+    "role": "administrator",
     "allowed_surveys": [],
     "last_update_time": "2015-07-01T18:17:18.984452+00:00"
 }
