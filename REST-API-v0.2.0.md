@@ -23,3 +23,4 @@ On error, the server will respond with the corresponding HTTP response code, and
 ### [Surveys](REST-API-v0.2.0---Surveys)
 ### [Submissions](REST-API-v0.2.0---Submissions)
 ### [Nodes](REST-API-v0.2.0---Nodes)
+### [Users](REST-API-v0.2.0---Users)
