@@ -64,6 +64,7 @@ The response will consist of an object with a `users` property that contains the
                 "default_language": "English"
             },
             "role": "administrator",
+            "surveys": [],
             "allowed_surveys": [
                 "1e6e6905-3d18-4230-87ce-435fd074d421",
                 "2e6e6905-3d18-4230-87ce-435fd074d421",
@@ -108,6 +109,7 @@ The response will consist of an object with a `users` property that contains the
         "default_language": "English"
     },
     "role": "administrator",
+    "surveys": [],
     "allowed_surveys": [],
     "last_update_time": "2015-07-01T18:17:18.984452+00:00"
 }
@@ -130,6 +132,7 @@ POST /api/v0/users
         "default_language": "English"
     },
     "role": "administrator",
+    "surveys": [],
     "allowed_surveys": []
 }
 ```
@@ -147,6 +150,7 @@ POST /api/v0/users
         "default_language": "English"
     },
     "role": "administrator",
+    "surveys": [],
     "allowed_surveys": [],
     "last_update_time": "2015-07-01T18:17:18.984452+00:00"
 }
@@ -180,6 +184,7 @@ PUT /api/v0/users/<User_UUID>
         "default_language": "Español"
     },
     "role": "administrator",
+    "surveys": [],
     "allowed_surveys": [],
     "last_update_time": "2015-07-01T18:17:18.984452+00:00"
 }
