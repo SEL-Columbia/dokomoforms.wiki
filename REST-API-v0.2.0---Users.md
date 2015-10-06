@@ -233,12 +233,16 @@ As such, a Survey can be designated either as a **public** survey or an **enumer
 
 In the User API, these different roles affect the fields that are returned. 
 
+
 Users with the `enumerator` role will have a single survey-related field:
 
 `allowed_surveys` - an array of UUIDs corresponding to the Surveys to which the user has been assigned.
 
+
 Users with the `administrator` role will have three survey-related fields:
 
 `surveys` - an array of UUIDs corresponding to the Surveys this admin has _created_
+
 `admin_surveys` - an array of UUIDs corresponding to Surveys which this admin is _responsible for administering_
+
 `allowed_surveys` - as with enumerators, administrators can be assigned to enumerator_only Surveys
