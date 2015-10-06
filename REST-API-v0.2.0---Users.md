@@ -4,7 +4,9 @@
 2. [Get a Single User](#single-user)
 3. [Create a New User](#create-user)
 4. [Update a User](#update-user)
-4. [Delete a User](#delete-user)
+5. [Delete a User](#delete-user)
+6. [Notes on User Roles](#user-roles)
+
 
 Users in the Dokomo application can exist as one of two roles, **administrator** or **enumerator**. 
 
@@ -66,6 +68,8 @@ The response will consist of an object with a `users` property that contains the
             "role": "administrator",
             "surveys": [],
             "allowed_surveys": [
+            ],
+            "admin_surveys": [
                 "1e6e6905-3d18-4230-87ce-435fd074d421",
                 "2e6e6905-3d18-4230-87ce-435fd074d421",
                 "3e6e6905-3d18-4230-87ce-435fd074d421"
@@ -111,6 +115,11 @@ The response will consist of an object with a `users` property that contains the
     "role": "administrator",
     "surveys": [],
     "allowed_surveys": [],
+    "admin_surveys": [
+        "1e6e6905-3d18-4230-87ce-435fd074d421",
+        "2e6e6905-3d18-4230-87ce-435fd074d421",
+        "3e6e6905-3d18-4230-87ce-435fd074d421"
+    ],
     "last_update_time": "2015-07-01T18:17:18.984452+00:00"
 }
 ```
@@ -133,7 +142,12 @@ POST /api/v0/users
     },
     "role": "administrator",
     "surveys": [],
-    "allowed_surveys": []
+    "allowed_surveys": [],
+    "admin_surveys": [
+        "1e6e6905-3d18-4230-87ce-435fd074d421",
+        "2e6e6905-3d18-4230-87ce-435fd074d421",
+        "3e6e6905-3d18-4230-87ce-435fd074d421"
+    ]
 }
 ```
 
@@ -152,6 +166,11 @@ POST /api/v0/users
     "role": "administrator",
     "surveys": [],
     "allowed_surveys": [],
+    "admin_surveys": [
+        "1e6e6905-3d18-4230-87ce-435fd074d421",
+        "2e6e6905-3d18-4230-87ce-435fd074d421",
+        "3e6e6905-3d18-4230-87ce-435fd074d421"
+    ],
     "last_update_time": "2015-07-01T18:17:18.984452+00:00"
 }
 ```
@@ -186,6 +205,11 @@ PUT /api/v0/users/<User_UUID>
     "role": "administrator",
     "surveys": [],
     "allowed_surveys": [],
+    "admin_surveys": [
+        "1e6e6905-3d18-4230-87ce-435fd074d421",
+        "2e6e6905-3d18-4230-87ce-435fd074d421",
+        "3e6e6905-3d18-4230-87ce-435fd074d421"
+    ],
     "last_update_time": "2015-07-01T18:17:18.984452+00:00"
 }
 ```
@@ -199,3 +223,22 @@ DELETE /api/v0/users/<User_UUID>
 Delete requests have no response payload. A successful deletion will respond with an empty `204` No Content status code.
 
 **Note**: Deletions are non-destructive; data is simply marked as deleted, and will no longer appear in standard queries.
+
+
+### <a name="user-roles"></a> Notes on User Roles
+
+There are effectively two roles for users, **administrator** and **enumerator**. Administrators have full admin rights; they can create, read, update, and delete any data in the system, including surveys, submissions, and other users of the system. Enumerators are users who have been created specifically as survey submitters. They are assigned specific surveys to which they can submit, and do not have any other access to the system.
+
+As such, a Survey can be designated either as a **public** survey or an **enumerator_only** survey. In order to associate enumerators with a Survey, it must be created as **enumerator_only**.
+
+In the User API, these different roles affect the fields that are returned. 
+
+Users with the `enumerator` role will have a single survey-related field:
+
+`allowed_surveys` - an array of UUIDs corresponding to the Surveys to which the user has been assigned.
+
+Users with the `administrator` role will have three survey-related fields:
+
+`surveys` - an array of UUIDs corresponding to the Surveys this admin has _created_
+`admin_surveys` - an array of UUIDs corresponding to Surveys which this admin is _responsible for administering_
+`allowed_surveys` - as with enumerators, administrators can be assigned to enumerator_only Surveys
