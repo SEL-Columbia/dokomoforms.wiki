@@ -44,9 +44,9 @@ The response will consist of an object with a `surveys` property that contains t
 
 `offset`: If a offset query arguments was supplied in the request, it is reflected in the response
 
-(NOT YET IMPLEMENTED) `total_entries`: The total number of Surveys *before* filtering
+`total_entries`: The total number of Surveys *before* filtering
 
-(NOT YET IMPLEMENTED) `filtered_entries`: The number of Surveys *after* filtering
+`filtered_entries`: The number of Surveys *after* filtering
 
 `draw`: If a draw query arguments was supplied in the request, it is reflected in the response
 
@@ -632,9 +632,9 @@ The response will consist of an object with a `submissions` property that contai
 
 `offset`: If a offset query arguments was supplied in the request, it is reflected in the response
 
-(NOT YET IMPLEMENTED) `total_entries`: The total number of Submissions *before* filtering
+`total_entries`: The total number of Submissions *before* filtering
 
-(NOT YET IMPLEMENTED) `filtered_entries`: The number of Submissions *after* filtering
+`filtered_entries`: The number of Submissions *after* filtering
 
 `draw`: If a draw query arguments was supplied in the request, it is reflected in the response
 
