@@ -149,14 +149,11 @@ POST /api/v0/submissions
 ```
 This endpoint is equivalent to `POST /api/v0/surveys/<Survey_UUID>/submit`, except that in this case the `survey_id` is required in the body.
 
-A submission can have one of two `submission_type` values, either `unauthenticated` or `authenticated`. If a survey was created with `survey_type` = `enumerator_only`, then only `authenticated` submissions will be allowed. A survey created with `survey_type` = `public` will allow both `unauthenticated` and `authenticated` submissions.
-
 #### Example Request Body (normal answer):
 ```json
 {
     "survey_id": "b0816b52-204f-41d4-aaf0-ac6ae2970923",
     "submitter_name": "regular",
-    "submission_type": "unauthenticated",
     "answers": [
         {
             "survey_node_id": "60e56824-910c-47aa-b5c0-71493277b43f",
@@ -175,7 +172,6 @@ A submission can have one of two `submission_type` values, either `unauthenticat
 {
     "survey_id": "b0816b52-204f-41d4-aaf0-ac6ae2970923",
     "submitter_name": "regular",
-    "submission_type": "unauthenticated",
     "answers": [
         {
             "survey_node_id": "60e56824-910c-47aa-b5c0-71493277b43f",
@@ -194,7 +190,6 @@ A submission can have one of two `submission_type` values, either `unauthenticat
 {
     "survey_id": "b0816b52-204f-41d4-aaf0-ac6ae2970923",
     "submitter_name": "regular",
-    "submission_type": "unauthenticated",
     "answers": [
         {
             "survey_node_id": "60e56824-910c-47aa-b5c0-71493277b43f",
