@@ -35,3 +35,17 @@ The front end source code is built using [Gulp](http://gulpjs.com/). The compile
 4. Finally, run `gulp dev-build` to build the front end code.
 
 If you're actively working on the front end code, you can simply run `gulp`. This default gulp task is set up to watch the front end source files and rebuild them when they change.
+
+### Running Tests
+
+Assuming you're running the application using Docker, as outlined above, running the tests must be done from within the webapp Docker container.
+
+1. Find the id of the webapp Docker container: `$ docker ps`
+2. Access the shell of the container: `$ docker exec -i -t [webapp id] /bin/bash`
+3. Start a new instance of the webapp which will be accessed by selenium: `$ ./tests/python/selenium_webapp.py`
+4. Prepare the testing environment (i.e. install dependencies): `$ source ./tests/prepare_docker_testing_environment.sh`
+5. Run the tests: `$ tox`
+
+If you want to run code coverage, you can do so by running `$ tox -e cover`.
+
+If you want to exit tests on the first failure, run `$ tox -e failfast`.
