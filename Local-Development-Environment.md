@@ -14,7 +14,7 @@ The development configuration maps the local working directory — i.e. the sour
 
 2. Fork the [Dokomo Forms Repo](https://github.com/SEL-Columbia/dokomoforms)
 
-3. Navigate to the repo, and type `docker-compose -f docker-compose-dev.yml up -d`.
+3. In a terminal, navigate to the repo, and run `$ docker-compose -f docker-compose-dev.yml up -d`.
 
 4. Once Docker Compose is finished installing and setting up the containers and dependencies, you can navigate to **localhost:8888**, where the Dokomo Forms web application should be available.
 
@@ -28,13 +28,13 @@ The front end source code is built using [Gulp](http://gulpjs.com/). The compile
 
 1. Install [node](https://nodejs.org/en/)
 
-2. Install [gulp](https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md) globally by running `sudo npm install -g gulp`.
+2. Install [gulp](https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md) globally by running `$ sudo npm install -g gulp`.
 
-3. Navigate to the repo root directory, and install the npm dependencies by running `npm install`
+3. Navigate to the repo root directory, and install the npm dependencies by running `$ npm install`
 
-4. Finally, run `gulp dev-build` to build the front end code.
+4. Finally, run `$ gulp dev-build` to build the front end code.
 
-If you're actively working on the front end code, you can simply run `gulp`. This default gulp task is set up to watch the front end source files and rebuild them when they change.
+If you're actively working on the front end code, you can simply run `$ gulp`. This default gulp task is set up to watch the front end source files and rebuild them when they change.
 
 ### Running Tests
 
